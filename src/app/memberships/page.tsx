@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import { prisma } from '@/lib/prisma';
 import type { Prisma } from '@prisma/client';
 import { getBusinessSettings } from '@/lib/settings';
@@ -7,7 +8,22 @@ import FloatingWhatsApp from '@/components/layout/FloatingWhatsApp';
 import Link from 'next/link';
 import { Check, ArrowRight, ShieldCheck } from 'lucide-react';
 
-export const dynamic = 'force-dynamic';
+export const revalidate = 60;
+
+export const metadata: Metadata = {
+  title: 'Membership Plans & Sadhana Challenge Passes',
+  description:
+    'Choose from monthly, quarterly, and annual shala passes or take our intensive 21-Day and 90-Day transformation challenges led by Master Sangu (M.Sc. Yoga).',
+  alternates: {
+    canonical: '/memberships',
+  },
+  openGraph: {
+    title: 'Membership Plans & Sadhana Passes | RBS Yoga Studio',
+    description:
+      'Transparent tuition, full on-demand practice library access, and live interactive classes with Master Sangu.',
+    url: 'https://rbsyogastudio.com/memberships',
+  },
+};
 
 export default async function MembershipsPage() {
   const settings = await getBusinessSettings();

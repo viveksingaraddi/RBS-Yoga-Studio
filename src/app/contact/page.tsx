@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import { getBusinessSettings } from '@/lib/settings';
 import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
@@ -5,6 +6,21 @@ import FloatingWhatsApp from '@/components/layout/FloatingWhatsApp';
 import ContactSection from '@/components/home/ContactSection';
 
 export const revalidate = 60;
+
+export const metadata: Metadata = {
+  title: 'Contact & Student Enquiries',
+  description:
+    'Get in touch with RBS Yoga Studio. Inquire about classes, memberships, and private sadhana guidance with Master Sangu.',
+  alternates: {
+    canonical: '/contact',
+  },
+  openGraph: {
+    title: 'Contact & Student Enquiries | RBS Yoga Studio',
+    description:
+      'Connect with Master Sangu and RBS Yoga Studio via WhatsApp (+91 89513 46405) or email yogawithsangu@gmail.com.',
+    url: 'https://rbsyogastudio.com/contact',
+  },
+};
 
 export default async function ContactPage() {
   const settings = await getBusinessSettings();

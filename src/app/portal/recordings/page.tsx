@@ -1,6 +1,7 @@
 import { getCurrentUser } from '@/lib/auth';
 import { prisma } from '@/lib/prisma';
 import Link from 'next/link';
+import Image from 'next/image';
 import { Film, Play, Clock, CheckCircle2, Lock, Search } from 'lucide-react';
 import InstructorRecordingsClient from '@/components/portal/InstructorRecordingsClient';
 
@@ -153,14 +154,16 @@ export default async function RecordingsPage({
                 <div>
                   {/* Thumbnail */}
                   <div className="relative aspect-[16/10] bg-forest/5 overflow-hidden">
-                    <img
+                    <Image
                       src={rec.thumbnailUrl}
                       alt={rec.title}
-                      className="w-full h-full object-cover filter saturate-[0.9] group-hover:scale-105 transition-transform duration-700"
+                      fill
+                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                      className="object-cover filter saturate-[0.9] group-hover:scale-105 transition-transform duration-700"
                     />
 
                     {/* Duration badge */}
-                    <div className="absolute bottom-2.5 right-2.5 bg-forest/90 text-ivory text-[10px] uppercase tracking-wider px-2 py-0.5 font-medium backdrop-blur-sm">
+                    <div className="absolute bottom-2.5 right-2.5 bg-forest/90 text-ivory text-[10px] uppercase tracking-wider px-2 py-0.5 font-medium backdrop-blur-sm z-10">
                       {Math.round(rec.durationSeconds / 60)} Mins
                     </div>
 

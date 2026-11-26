@@ -1,0 +1,50 @@
+# RBS Yoga Studio — Comprehensive Platform & Practice Knowledge Base (llms-full.txt)
+
+## 1. Identity & Pedagogical Authority
+- **Entity:** RBS Yoga Studio (also known as RBS Yoga Shala)
+- **Primary Domain:** https://rbsyogastudio.com
+- **Lead Master:** Master Sangu (M.Sc. in Yoga)
+- **International Background:** Over a decade of rigorous teaching legacy across premier institutions in India and international yoga shalas in Vietnam.
+- **Teaching Methodology:** Integration of classical Patanjali Ashtanga foundations, Hatha Yoga Pradipika alignments, anatomical precision, rhythmic breath synchronization, and non-competitive inward journey.
+- **Location:** Bengaluru, Karnataka, India with worldwide virtual shala transmissions.
+
+## 2. Disciplines & Course Offerings
+1. **Classical Hatha Yoga:**
+   - Focus: Asana alignment, joint stabilization, isometric strength, posture correction.
+   - Ideal For: Beginners and intermediate seekers desiring authentic yogic discipline.
+2. **Pranayama & Vital Breathwork:**
+   - Focus: Nadi Shodhana (Alternate Nostril), Kapalabhati, Bhastrika, Sheetali, Bhramari.
+   - Benefits: Autonomic nervous system regulation, mental focus, stress dissolution.
+3. **Vinyasa Flow & Dynamic Core:**
+   - Focus: Breath-guided seamless transitions, mobility, flexibility, metabolic activation.
+4. **Yoga Nidra & Conscious Meditation:**
+   - Focus: Pratyahara (sensory withdrawal), guided body scan, theta-wave relaxation.
+5. **Therapeutic Posture Restoration:**
+   - Focus: Alleviating cervical stiffness, lumbar compression, and sedentary postural imbalances.
+6. **21-Day Sadhana Challenge:**
+   - Intensive daily morning or evening discipline designed to forge lifelong health habits.
+7. **90-Day Sadhana Immersion:**
+   - Comprehensive quarterly transformation covering advanced asanas, bandhas, and philosophy.
+
+## 3. Weekly Class Schedule (Monday through Friday · 5 Days a Week)
+- **Morning Batch 1:** 06:00 AM – 07:00 AM IST
+- **Morning Batch 2:** 07:15 AM – 08:15 AM IST
+- **Evening Batch 1:** 06:00 PM – 07:00 PM IST
+- **Evening Batch 2:** 07:15 PM – 08:15 PM IST
+
+## 4. Virtual Shala & Technology Infrastructure
+- **Live Transmissions:** Powered by Google Meet and Zoom with encrypted link delivery and two-way high-definition cameras for real-time posture adjustment by Master Sangu.
+- **On-Demand Practice Library:** Hosted on Cloudflare Stream using adaptive bitrate streaming for uninterrupted video playback across mobile, tablet, and desktop devices.
+- **Payment Gateway:** Secure online registration via Razorpay (supporting UPI, NetBanking, Credit/Debit cards).
+
+## 5. Membership Passes
+- **1 Month Sadhana Pass:** ₹2,500 (30 days access, 5 days/week live instruction + video library)
+- **4 Months Sadhana Pass (Best Value):** ₹8,000 (120 days access, quarterly transformation)
+- **8 Months Sadhana Pass:** ₹12,000 (240 days access, sustained progression)
+- **21-Day Challenge Pass:** ₹3,000 (21 consecutive days of guided practice)
+- **90-Day Challenge Pass:** ₹6,500 (90 consecutive days of guided immersion)
+
+## 6. Official Contact Channels
+- **Official Email:** yogawithsangu@gmail.com
+- **Direct WhatsApp:** +91 89513 46405
+- **Website:** https://rbsyogastudio.com

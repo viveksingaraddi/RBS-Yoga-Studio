@@ -142,6 +142,11 @@ export default function Footer({
             </h4>
             <ul className="space-y-2.5 text-sm text-ivory/75">
               <li>
+                <Link href="/about" className="hover:text-ivory transition-colors">
+                  About Master Sangu & Shala
+                </Link>
+              </li>
+              <li>
                 <Link href="/#philosophy" className="hover:text-ivory transition-colors">
                   Our Philosophy
                 </Link>

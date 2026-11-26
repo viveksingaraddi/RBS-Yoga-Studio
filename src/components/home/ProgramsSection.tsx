@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { ArrowUpRight, Clock } from 'lucide-react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -98,12 +99,14 @@ export default function ProgramsSection({
             >
               {/* Image Frame */}
               <div className="relative aspect-[16/10] overflow-hidden bg-forest/5">
-                <img
+                <Image
                   src={program.imageUrl}
                   alt={program.title}
-                  className="w-full h-full object-cover object-center filter saturate-[0.9] group-hover:scale-105 transition-transform duration-700"
+                  fill
+                  sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                  className="object-cover object-center filter saturate-[0.9] group-hover:scale-105 transition-transform duration-700"
                 />
-                <div className="absolute top-4 left-4">
+                <div className="absolute top-4 left-4 z-10">
                   <span className="px-3 py-1 bg-forest/90 text-ivory text-[10px] uppercase tracking-widest font-semibold backdrop-blur-sm">
                     {program.deliveryType}
                   </span>

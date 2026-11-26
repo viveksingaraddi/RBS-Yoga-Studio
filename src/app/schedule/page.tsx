@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import { prisma } from '@/lib/prisma';
 import type { Prisma } from '@prisma/client';
 import { getBusinessSettings } from '@/lib/settings';
@@ -7,7 +8,22 @@ import FloatingWhatsApp from '@/components/layout/FloatingWhatsApp';
 import Link from 'next/link';
 import { Calendar as CalendarIcon, Clock, MapPin, Video, Users, ArrowRight } from 'lucide-react';
 
-export const dynamic = 'force-dynamic';
+export const revalidate = 60;
+
+export const metadata: Metadata = {
+  title: 'Class Timetable & Daily Batches',
+  description:
+    'Join our disciplined 5-day weekly yoga practice from Monday to Friday. Morning batches at 6:00 AM & 7:15 AM; Evening batches at 6:00 PM & 7:15 PM under Master Sangu.',
+  alternates: {
+    canonical: '/schedule',
+  },
+  openGraph: {
+    title: 'Class Timetable & Daily Batches | RBS Yoga Studio',
+    description:
+      'Disciplined 5-day weekly yoga practice under Master Sangu. Morning and Evening batches available online.',
+    url: 'https://rbsyogastudio.com/schedule',
+  },
+};
 
 export default async function SchedulePage() {
   const settings = await getBusinessSettings();

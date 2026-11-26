@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { Sparkles, ArrowRight } from 'lucide-react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -149,10 +150,12 @@ export default function WellbeingSection() {
           {/* Right Editorial Visual Composition */}
           <div className="lg:col-span-6 relative wellbeing-image-frame">
             <div className="relative aspect-[4/3] overflow-hidden shadow-elevated border border-earth/25 bg-forest-dark">
-              <img
+              <Image
                 src="https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&q=80&w=1200"
                 alt="Meditation and Mindful Breathing at RBS Yoga Studio"
-                className="w-full h-full object-cover filter saturate-[0.85] contrast-[1.05]"
+                fill
+                sizes="(max-width: 1024px) 100vw, 50vw"
+                className="object-cover filter saturate-[0.85] contrast-[1.05]"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-forest/90 via-transparent to-transparent pointer-events-none" />
 

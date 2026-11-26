@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
+import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowRight, Sparkles } from 'lucide-react';
 import gsap from 'gsap';
@@ -195,14 +196,13 @@ export default function HeroSection({
               ref={imgRef}
               className="relative aspect-[3/4] overflow-hidden shadow-elevated border border-earth/20 bg-forest/5"
             >
-              <img
+              <Image
                 src="https://images.unsplash.com/photo-1545205597-3d9d02c29597?auto=format&fit=crop&q=80&w=1200"
-                alt="Classical Yoga Asana Practice at RBS Yoga Studio"
-                fetchPriority="high"
-                decoding="async"
-                width={600}
-                height={800}
-                className="w-full h-full object-cover object-center filter saturate-[0.9] hover:scale-105 transition-transform duration-700"
+                alt="Classical Yoga Asana Practice at RBS Yoga Studio under Master Sangu"
+                priority
+                fill
+                sizes="(max-width: 1024px) 100vw, 45vw"
+                className="object-cover object-center filter saturate-[0.9] hover:scale-105 transition-transform duration-700"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-forest/75 via-transparent to-transparent pointer-events-none" />
 

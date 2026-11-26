@@ -1,6 +1,7 @@
 import { getCurrentUser } from '@/lib/auth';
 import { prisma } from '@/lib/prisma';
 import Link from 'next/link';
+import Image from 'next/image';
 import { Calendar, Video, Film, Award, Clock, ArrowRight, ShieldCheck } from 'lucide-react';
 import InstructorDashboardView from '@/components/portal/InstructorDashboardView';
 import LiveSessionJoinButton from '@/components/portal/LiveSessionJoinButton';
@@ -637,12 +638,14 @@ export default async function PortalDashboardPage() {
               className="group border border-sage-dark/40 overflow-hidden hover:border-earth/50 transition-all flex flex-col"
             >
               <div className="relative aspect-[16/10] bg-forest/5 overflow-hidden">
-                <img
+                <Image
                   src={rec.thumbnailUrl}
                   alt={rec.title}
-                  className="w-full h-full object-cover filter saturate-[0.9] group-hover:scale-105 transition-transform duration-500"
+                  fill
+                  sizes="(max-width: 640px) 100vw, 33vw"
+                  className="object-cover filter saturate-[0.9] group-hover:scale-105 transition-transform duration-500"
                 />
-                <div className="absolute bottom-2 right-2 bg-forest/90 text-ivory text-[10px] px-2 py-0.5">
+                <div className="absolute bottom-2 right-2 bg-forest/90 text-ivory text-[10px] px-2 py-0.5 z-10">
                   {Math.round(rec.durationSeconds / 60)} Mins
                 </div>
               </div>

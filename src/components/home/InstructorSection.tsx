@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { CheckCircle2, ArrowRight } from 'lucide-react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -82,10 +83,12 @@ export default function InstructorSection({
           {/* Left Column: Portrait and Credentials Card */}
           <div className="lg:col-span-5 relative instructor-portrait-card">
             <div className="relative aspect-[3/4] overflow-hidden shadow-elevated border border-earth/25 bg-forest/5">
-              <img
+              <Image
                 src="https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&q=80&w=1200"
-                alt={`Lead Yoga Instructor ${instructorName}`}
-                className="w-full h-full object-cover object-center filter saturate-[0.88] hover:scale-105 transition-transform duration-700"
+                alt={`Lead Yoga Instructor ${instructorName} - Master of Science in Yoga`}
+                fill
+                sizes="(max-width: 1024px) 100vw, 45vw"
+                className="object-cover object-center filter saturate-[0.88] hover:scale-105 transition-transform duration-700"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-forest/80 via-forest/20 to-transparent pointer-events-none" />
 

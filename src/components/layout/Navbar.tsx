@@ -53,7 +53,8 @@ export default function Navbar({
 
   // Specific Explore dropdown items as requested
   const exploreLinks = [
-    { name: 'Master Sangu', href: '/#instructor' },
+    { name: 'About Master Sangu', href: '/about' },
+    { name: 'Master Sangu Profile', href: '/#instructor' },
     { name: 'Wellbeing', href: '/#wellbeing' },
     { name: 'Gallery', href: '/gallery' },
   ];

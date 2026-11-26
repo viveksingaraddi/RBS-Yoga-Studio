@@ -1,3 +1,5 @@
+import type { Metadata } from 'next';
+import Image from 'next/image';
 import { prisma } from '@/lib/prisma';
 import type { Prisma } from '@prisma/client';
 import { getBusinessSettings } from '@/lib/settings';
@@ -7,7 +9,22 @@ import FloatingWhatsApp from '@/components/layout/FloatingWhatsApp';
 import Link from 'next/link';
 import { Clock, ArrowRight, CheckCircle2, Video, MapPin, Sparkles } from 'lucide-react';
 
-export const dynamic = 'force-dynamic';
+export const revalidate = 60;
+
+export const metadata: Metadata = {
+  title: 'Yogic Disciplines & Masteries',
+  description:
+    'Explore classical Hatha Yoga, Pranayama & Vital Breathwork, Vinyasa Flow, and Meditation guided by Master Sangu (M.Sc. Yoga). Tailored for physical strength and conscious stillness.',
+  alternates: {
+    canonical: '/programs',
+  },
+  openGraph: {
+    title: 'Yoga Programs & Disciplines | RBS Yoga Studio',
+    description:
+      'Classical Hatha Yoga, Pranayama, Meditation, and 21-Day & 90-Day Transformation Challenges under Master Sangu.',
+    url: 'https://rbsyogastudio.com/programs',
+  },
+};
 
 export default async function ProgramsPage() {
   const settings = await getBusinessSettings();
@@ -66,10 +83,12 @@ export default async function ProgramsPage() {
                       isEven ? 'lg:order-2' : 'lg:order-1'
                     }`}
                   >
-                    <img
+                    <Image
                       src={prog.imageUrl}
                       alt={prog.title}
-                      className="w-full h-full object-cover filter saturate-[0.9] hover:scale-105 transition-transform duration-700"
+                      fill
+                      sizes="(max-width: 1024px) 100vw, 40vw"
+                      className="object-cover filter saturate-[0.9] hover:scale-105 transition-transform duration-700"
                     />
                     <div className="absolute top-4 left-4 bg-forest text-ivory text-[10px] uppercase tracking-widest font-semibold px-3 py-1">
                       {prog.deliveryType}
