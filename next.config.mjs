@@ -2,10 +2,8 @@
 const nextConfig = {
   poweredByHeader: false,
   compress: true,
-  // Optimize package imports so Next.js doesn't parse thousands of barrel files on startup
-  experimental: {
-    optimizePackageImports: ['lucide-react', 'gsap', 'framer-motion'],
-  },
+  // NOTE: optimizePackageImports removed — it triggers slow Webpack barrel scanning
+  // even in dev mode. Turbopack (--turbo) handles this natively at zero cost.
   images: {
     formats: ['image/avif', 'image/webp'],
     remotePatterns: [
