@@ -106,7 +106,7 @@ export default function Navbar({
             </button>
 
             {exploreOpen && (
-              <div className="absolute top-full right-0 w-44 bg-ivory border border-sage-dark/50 shadow-card py-2 mt-1 animate-in fade-in-50 zoom-in-95 duration-150 z-50">
+              <div className="absolute top-full right-0 w-44 bg-ivory border border-sage-dark/50 shadow-card py-2 mt-1 animate-fadeIn z-50">
                 {exploreLinks.map((link) => (
                   <Link
                     key={link.name}
@@ -153,9 +153,9 @@ export default function Navbar({
 
       {/* MOBILE FULL-SCREEN RESPONSIVE DRAWER */}
       {isOpen && (
-        <div className="lg:hidden fixed inset-0 top-[60px] bg-ivory z-50 flex flex-col justify-between p-6 sm:p-8 overflow-y-auto border-t border-sage-dark/40 animate-in slide-in-from-top-4 duration-200">
+        <div className="lg:hidden fixed inset-0 top-[60px] bg-ivory z-50 flex flex-col justify-between p-6 sm:p-8 overflow-y-auto border-t border-sage-dark/40 animate-slideDown">
           <div className="space-y-6">
-            <div className="text-[10px] uppercase tracking-[0.25em] text-earth font-semibold border-b border-sage-dark/30 pb-2">
+            <div className="text-xs uppercase tracking-[0.25em] text-forest font-semibold border-b border-sage-dark/30 pb-2">
               Studio Navigation
             </div>
 
@@ -173,7 +173,7 @@ export default function Navbar({
               ))}
 
               <div className="border-t border-sage-dark/30 pt-3 space-y-3">
-                <span className="text-[10px] uppercase tracking-wider text-olive font-semibold block mb-2">Explore Studio</span>
+                <span className="text-xs uppercase tracking-wider text-olive-dark font-semibold block mb-2">Explore Studio</span>
                 {exploreLinks.map((link) => (
                   <Link
                     key={link.name}

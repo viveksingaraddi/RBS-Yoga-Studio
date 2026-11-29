@@ -27,16 +27,18 @@ export const metadata: Metadata = {
 };
 
 export default async function ProgramsPage() {
-  const settings = await getBusinessSettings();
-  let programs: Prisma.ProgramGetPayload<Record<string, never>>[] = [];
-  try {
-    programs = await prisma.program.findMany({
-      where: { isPublished: true },
-      orderBy: { sortOrder: 'asc' },
-    });
-  } catch (error) {
-    console.error('Error fetching programs:', error);
-  }
+  const [settings, programs] = await Promise.all([
+    getBusinessSettings(),
+    prisma.program
+      .findMany({
+        where: { isPublished: true },
+        orderBy: { sortOrder: 'asc' },
+      })
+      .catch((error): Prisma.ProgramGetPayload<Record<string, never>>[] => {
+        console.error('Error fetching programs:', error);
+        return [];
+      }),
+  ]);
 
   return (
     <div className="min-h-screen flex flex-col bg-ivory">
@@ -50,10 +52,10 @@ export default async function ProgramsPage() {
         <div className="max-w-7xl mx-auto">
           {/* Header */}
           <div className="text-center max-w-3xl mx-auto space-y-4 mb-20">
-            <span className="text-xs uppercase tracking-[0.25em] text-earth font-semibold">
+            <span className="text-xs uppercase tracking-[0.25em] text-forest font-semibold">
               The Path of Sadhana
             </span>
-            <h1 className="font-serif text-4xl sm:text-6xl font-normal text-forest leading-tight">
+            <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-normal text-forest leading-tight">
               Yogic Disciplines & Masteries
             </h1>
             <div className="w-16 h-[2px] bg-earth mx-auto my-3" />
@@ -90,7 +92,7 @@ export default async function ProgramsPage() {
                       sizes="(max-width: 1024px) 100vw, 40vw"
                       className="object-cover filter saturate-[0.9] hover:scale-105 transition-transform duration-700"
                     />
-                    <div className="absolute top-4 left-4 bg-forest text-ivory text-[10px] uppercase tracking-widest font-semibold px-3 py-1">
+                    <div className="absolute top-4 left-4 bg-forest text-ivory text-xs uppercase tracking-widest font-semibold px-3 py-1">
                       {prog.deliveryType}
                     </div>
                   </div>
@@ -101,7 +103,7 @@ export default async function ProgramsPage() {
                       isEven ? 'lg:order-1' : 'lg:order-2'
                     }`}
                   >
-                    <div className="flex items-center space-x-3 text-xs text-olive font-semibold uppercase tracking-wider">
+                    <div className="flex items-center space-x-3 text-xs text-forest font-semibold uppercase tracking-wider">
                       <span className="flex items-center space-x-1">
                         <Clock className="w-3.5 h-3.5 text-earth" />
                         <span>{prog.duration}</span>
@@ -120,11 +122,11 @@ export default async function ProgramsPage() {
 
                     <div className="pt-2 flex items-center justify-between border-t border-sage-dark/40">
                       <div>
-                        <span className="text-[10px] uppercase tracking-wider text-olive block">
+                        <span className="text-xs uppercase tracking-wider text-forest block">
                           Single Session
                         </span>
                         <span className="font-serif text-2xl font-semibold text-forest">
-                          {prog.price ? `₹${prog.price}` : 'Configurable'}
+                          {prog.price ? `₹${prog.price}` : 'On request'}
                         </span>
                       </div>
 

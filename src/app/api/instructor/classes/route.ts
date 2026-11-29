@@ -64,7 +64,7 @@ export async function POST(req: NextRequest) {
       startTimeStr, // e.g. "06:00"
       endTimeStr,   // e.g. "07:00"
       selectedDays = [1, 2, 3, 4, 5], // 1=Mon, 2=Tue, 3=Wed, 4=Thu, 5=Fri
-      location = 'Main Shala / RBS Studio',
+      location = 'Main Shala · RBS Yoga Studio',
       meetingUrl,
     } = body;
 

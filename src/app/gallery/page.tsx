@@ -33,24 +33,18 @@ export default async function GalleryPage() {
         whatsAppNumber={settings.publicWhatsAppNumber}
       />
 
-      <main className="flex-grow pt-32 pb-24 px-6 sm:px-8">
-        <div className="max-w-7xl mx-auto">
-          <div className="text-center max-w-3xl mx-auto space-y-4 mb-16">
-            <span className="text-xs uppercase tracking-[0.25em] text-earth font-semibold">
-              Visual Sanctuary
-            </span>
-            <h1 className="font-serif text-4xl sm:text-6xl font-normal text-forest leading-tight">
+      <main className="flex-grow pt-32 pb-24">
+        {/* Page title — GallerySection below carries the single intro block */}
+        <div className="max-w-7xl mx-auto px-6 sm:px-8 mb-8 sm:mb-10">
+          <div className="text-center max-w-3xl mx-auto">
+            <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-normal text-forest leading-tight">
               Studio & Practice Gallery
             </h1>
-            <div className="w-16 h-[2px] bg-earth mx-auto my-3" />
-            <p className="text-sm sm:text-base text-charcoal/80 leading-relaxed font-normal">
-              Glimpse into the tranquil environment, posture alignment, and mindful discipline
-              fostered daily under the guidance of Master Sangu.
-            </p>
           </div>
-
-          <GallerySection />
         </div>
+
+        {/* Full-bleed gallery band */}
+        <GallerySection businessName={settings.businessName} />
       </main>
 
       <Footer

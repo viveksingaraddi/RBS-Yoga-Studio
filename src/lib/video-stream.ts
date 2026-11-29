@@ -1,9 +1,28 @@
 import crypto from 'crypto';
+import { requireSecret } from '@/env';
 
 interface SignedStreamUrlOptions {
   videoId: string;
   userId: string;
   expiresInSeconds?: number;
+}
+
+/** Lazily resolved; no hardcoded default exists to leak if the env var is absent. */
+let cachedStreamSecret: string | null = null;
+function streamSecret(): string {
+  if (!cachedStreamSecret) {
+    const secret = requireSecret('JWT_SECRET', 'signing private video playback tokens');
+    if (!secret) throw new Error('[video-stream] JWT_SECRET is required to sign playback tokens.');
+    cachedStreamSecret = secret;
+  }
+  return cachedStreamSecret;
+}
+
+function timingSafeEqualHex(a: string, b: string): boolean {
+  const bufA = Buffer.from(a);
+  const bufB = Buffer.from(b);
+  if (bufA.length !== bufB.length) return false;
+  return crypto.timingSafeEqual(bufA, bufB);
 }
 
 export function generateStreamPlaybackUrl({
@@ -45,7 +64,7 @@ export function generateStreamPlaybackUrl({
   // Adapter fallback: Secure temporary signed token for protected private player
   const tokenPayload = `${videoId}:${userId}:${expiresAt.getTime()}`;
   const token = crypto
-    .createHmac('sha256', process.env.JWT_SECRET || 'stream-secret')
+    .createHmac('sha256', streamSecret())
     .update(tokenPayload)
     .digest('hex');
 
@@ -58,10 +77,11 @@ export function generateStreamPlaybackUrl({
 
 export function verifyStreamToken(videoId: string, userId: string, token: string, expires: number): boolean {
   if (Date.now() > expires) return false;
+  if (!token) return false;
   const expectedPayload = `${videoId}:${userId}:${expires}`;
   const expectedToken = crypto
-    .createHmac('sha256', process.env.JWT_SECRET || 'stream-secret')
+    .createHmac('sha256', streamSecret())
     .update(expectedPayload)
     .digest('hex');
-  return token === expectedToken;
+  return timingSafeEqualHex(token, expectedToken);
 }

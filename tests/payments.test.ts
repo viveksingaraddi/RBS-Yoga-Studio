@@ -8,6 +8,8 @@ describe('Payment & Razorpay Security', () => {
   it('verifies valid HMAC-SHA256 signature', () => {
     const orderId = 'order_test_123';
     const paymentId = 'pay_test_456';
+    // `verifyRazorpaySignature` keys off RAZORPAY_KEY_SECRET.
+    process.env.RAZORPAY_KEY_SECRET = secret;
     const expectedSig = crypto
       .createHmac('sha256', secret)
       .update(`${orderId}|${paymentId}`)

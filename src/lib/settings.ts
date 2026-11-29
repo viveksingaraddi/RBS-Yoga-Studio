@@ -1,4 +1,8 @@
+import { revalidatePath, revalidateTag, unstable_cache } from 'next/cache';
 import { prisma } from './prisma';
+
+/** Cache tag for the singleton BusinessSettings row. */
+export const SETTINGS_CACHE_TAG = 'settings';
 
 export interface StudioBusinessSettings {
   id: string;
@@ -34,7 +38,7 @@ const DEFAULT_SETTINGS: StudioBusinessSettings = {
   publicContactPhone: '+91 89513 46405',
   publicContactEmail: 'yogawithsangu@gmail.com',
   adminNotificationEmail: 'yogawithsangu@gmail.com',
-  businessAddress: 'RBS Studio Pavilion, Bangalore / Global Online Shala (Physical address to be finalized)',
+  businessAddress: 'Bengaluru, Karnataka, India',
   timezone: 'Asia/Kolkata',
   currency: 'INR',
   instagramUrl: 'https://instagram.com/rbsyogastudio',
@@ -47,6 +51,26 @@ const DEFAULT_SETTINGS: StudioBusinessSettings = {
   notifyOnMembership: true,
 };
 
+/**
+ * The subset of studio settings that is safe to pass from a server page into a
+ * client component (used to hydrate the public Navbar/Footer on client pages).
+ */
+export type PublicSettings = Pick<
+  StudioBusinessSettings,
+  | 'businessName'
+  | 'brandTagline'
+  | 'instructorName'
+  | 'publicWhatsAppNumber'
+  | 'publicContactPhone'
+  | 'publicContactEmail'
+  | 'businessAddress'
+  | 'timezone'
+  | 'instagramUrl'
+  | 'facebookUrl'
+  | 'youtubeUrl'
+  | 'websiteUrl'
+>;
+
 export function cleanWhatsAppNumber(phone: string): string {
   return phone.replace(/\D/g, '');
 }
@@ -58,7 +82,19 @@ let cacheExpiry: number = 0;
 export function invalidateSettingsCache() {
   cachedSettings = null;
   cacheExpiry = 0;
+  // Invalidate the framework cache too. `revalidateTag` throws if called
+  // outside a request render; this must never break the write it follows.
+  try { revalidateTag(SETTINGS_CACHE_TAG); } catch { /* no request context */ }
+  try { revalidatePath('/', 'layout'); } catch { /* no request context */ }
 }
+
+// Framework-level cached fetch, tagged so invalidateSettingsCache() can purge
+// it via revalidateTag; combined with the in-memory fast path below.
+const fetchSettingsRow = unstable_cache(
+  async () => prisma.businessSettings.findUnique({ where: { id: 'singleton' } }),
+  ['business-settings-row'],
+  { tags: [SETTINGS_CACHE_TAG], revalidate: 60 }
+);
 
 export async function getBusinessSettings(): Promise<StudioBusinessSettings> {
   const now = Date.now();
@@ -67,9 +103,7 @@ export async function getBusinessSettings(): Promise<StudioBusinessSettings> {
   }
 
   try {
-    const settings = await prisma.businessSettings.findUnique({
-      where: { id: 'singleton' },
-    });
+    const settings = await fetchSettingsRow();
 
     if (!settings) {
       cachedSettings = DEFAULT_SETTINGS;

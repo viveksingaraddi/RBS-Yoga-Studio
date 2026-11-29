@@ -38,8 +38,8 @@ export default async function PortalDashboardPage() {
       pendingPaymentsAgg,
       pendingPaymentsCount,
       expiringMemberships,
-      sixMonthsPayments,
-      sixMonthsUsers,
+      revenueByMonthRaw,
+      registrationsByMonthRaw,
       subDistributionRaw,
       planDistributionRaw,
       teachingSchedules,
@@ -143,17 +143,21 @@ export default async function PortalDashboardPage() {
         },
       }),
 
-      // 14. 6-month payments for chart
-      prisma.payment.findMany({
-        where: { status: 'CAPTURED', createdAt: { gte: sixMonthsAgo } },
-        select: { amount: true, createdAt: true },
-      }),
-
-      // 15. 6-month users for chart
-      prisma.user.findMany({
-        where: { role: 'LEARNER', createdAt: { gte: sixMonthsAgo } },
-        select: { createdAt: true },
-      }),
+      // 14/15. 6-month chart data aggregated in the database instead of pulling every row
+      prisma.$queryRaw<{ month: string; total: number }[]>`
+        SELECT to_char(date_trunc('month', "createdAt"), 'YYYY-MM') AS month,
+               COALESCE(SUM("amount"), 0)::float AS total
+        FROM "Payment"
+        WHERE "status" = 'CAPTURED' AND "createdAt" >= ${sixMonthsAgo}
+        GROUP BY 1
+      `,
+      prisma.$queryRaw<{ month: string; count: number }[]>`
+        SELECT to_char(date_trunc('month', "createdAt"), 'YYYY-MM') AS month,
+               COUNT(*)::int AS count
+        FROM "User"
+        WHERE "role" = 'LEARNER' AND "createdAt" >= ${sixMonthsAgo}
+        GROUP BY 1
+      `,
 
       // 16. Subscription status distribution
       prisma.membership.groupBy({
@@ -258,23 +262,24 @@ export default async function PortalDashboardPage() {
     const monthlyRevenueChart: { label: string; value: number }[] = [];
     const studentRegistrationsChart: { label: string; value: number }[] = [];
 
+    const revenueByMonth: Record<string, number> = {};
+    revenueByMonthRaw.forEach((r) => {
+      revenueByMonth[r.month] = Number(r.total);
+    });
+    const registrationsByMonth: Record<string, number> = {};
+    registrationsByMonthRaw.forEach((r) => {
+      registrationsByMonth[r.month] = Number(r.count);
+    });
+
     for (let i = 5; i >= 0; i--) {
       const d = new Date(now.getFullYear(), now.getMonth() - i, 1);
       const mIdx = d.getMonth();
       const yr = d.getFullYear();
       const label = monthNames[mIdx];
+      const monthKey = `${yr}-${String(mIdx + 1).padStart(2, '0')}`;
 
-      const rev = sixMonthsPayments
-        .filter((p) => {
-          const pDate = new Date(p.createdAt);
-          return pDate.getMonth() === mIdx && pDate.getFullYear() === yr;
-        })
-        .reduce((sum, p) => sum + Number(p.amount), 0);
-
-      const reg = sixMonthsUsers.filter((u) => {
-        const uDate = new Date(u.createdAt);
-        return uDate.getMonth() === mIdx && uDate.getFullYear() === yr;
-      }).length;
+      const rev = revenueByMonth[monthKey] ?? 0;
+      const reg = registrationsByMonth[monthKey] ?? 0;
 
       monthlyRevenueChart.push({ label, value: Math.round(rev) });
       studentRegistrationsChart.push({ label, value: reg });

@@ -7,6 +7,7 @@ import Script from 'next/script';
 import { Check, ShieldCheck, Lock, ArrowRight, CheckCircle2, AlertCircle, Loader2 } from 'lucide-react';
 import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
+import { isMockPayments } from '@/lib/payment-mode';
 
 declare global {
   interface Window {
@@ -139,7 +140,7 @@ function MembershipCheckoutContent() {
               setLoading(true);
               await confirmPaymentOnServer(
                 response.razorpay_payment_id || `pay_rzp_${Date.now()}`,
-                response.razorpay_signature || 'test_verified'
+                response.razorpay_signature || (isMockPayments() ? 'test_verified' : '')
               );
             } catch (err: any) {
               setErrorMsg(err.message || 'Failed to confirm Razorpay payment');
@@ -161,11 +162,13 @@ function MembershipCheckoutContent() {
         });
 
         rzp.open();
-      } else {
-        // Fallback simulation in test mode if external SDK CDN is unreachable
+      } else if (isMockPayments()) {
+        // Fallback simulation in mock mode when the external SDK CDN is unreachable
         const mockPaymentId = `pay_mbr_${Date.now()}`;
         const mockSignature = 'test_verified';
         await confirmPaymentOnServer(mockPaymentId, mockSignature);
+      } else {
+        throw new Error('The payment gateway could not be loaded. Please refresh the page and try again.');
       }
     } catch (err: any) {
       setErrorMsg(err.message || 'Payment processing error');
@@ -312,7 +315,7 @@ function MembershipCheckoutContent() {
                       onClick={() => setIsRegister(true)}
                       className="text-forest font-semibold underline"
                     >
-                      New to RBS Studio? Register here
+                      New to RBS Yoga Studio? Register here
                     </button>
                   )}
                 </div>

@@ -26,22 +26,24 @@ export const metadata: Metadata = {
 };
 
 export default async function SchedulePage() {
-  const settings = await getBusinessSettings();
-  let schedules: Prisma.ClassScheduleGetPayload<{ include: { class: true } }>[] = [];
-  try {
-    schedules = await prisma.classSchedule.findMany({
-      where: {
-        isCancelled: false,
-        startTime: { gte: new Date() },
-      },
-      include: {
-        class: true,
-      },
-      orderBy: { startTime: 'asc' },
-    });
-  } catch (error) {
-    console.error('Error fetching schedules:', error);
-  }
+  const [settings, schedules] = await Promise.all([
+    getBusinessSettings(),
+    prisma.classSchedule
+      .findMany({
+        where: {
+          isCancelled: false,
+          startTime: { gte: new Date() },
+        },
+        include: {
+          class: true,
+        },
+        orderBy: { startTime: 'asc' },
+      })
+      .catch((error): Prisma.ClassScheduleGetPayload<{ include: { class: true } }>[] => {
+        console.error('Error fetching schedules:', error);
+        return [];
+      }),
+  ]);
 
   return (
     <div className="min-h-screen flex flex-col bg-ivory">

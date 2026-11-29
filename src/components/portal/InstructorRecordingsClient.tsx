@@ -104,7 +104,7 @@ export default function InstructorRecordingsClient({
       }
 
       setUploadProgress(40);
-      let streamVideoId = urlData.uid;
+      const streamVideoId = urlData.uid;
 
       // 2. If a physical file was selected, upload directly to Cloudflare
       if (uploadFile) {

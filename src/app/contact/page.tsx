@@ -33,31 +33,25 @@ export default async function ContactPage() {
         whatsAppNumber={settings.publicWhatsAppNumber}
       />
 
-      <main className="flex-grow pt-32 pb-24 px-6 sm:px-8">
-        <div className="max-w-7xl mx-auto">
-          <div className="text-center max-w-3xl mx-auto space-y-4 mb-16">
-            <span className="text-xs uppercase tracking-[0.25em] text-earth font-semibold">
-              Open Communication
-            </span>
-            <h1 className="font-serif text-4xl sm:text-6xl font-normal text-forest leading-tight">
+      <main className="flex-grow pt-32 pb-24">
+        {/* Page title — ContactSection below carries the single intro block */}
+        <div className="max-w-7xl mx-auto px-6 sm:px-8 mb-8 sm:mb-10">
+          <div className="text-center max-w-3xl mx-auto">
+            <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-normal text-forest leading-tight">
               Contact & Enquiries
             </h1>
-            <div className="w-16 h-[2px] bg-earth mx-auto my-3" />
-            <p className="text-sm sm:text-base text-charcoal/80 leading-relaxed font-normal">
-              Have questions about beginning your practice, class suitability, or scheduling private
-              mentorship with Master Sangu? Connect directly with us.
-            </p>
           </div>
-
-          <ContactSection
-            businessName={settings.businessName}
-            publicContactPhone={settings.publicContactPhone}
-            publicWhatsAppNumber={settings.publicWhatsAppNumber}
-            publicContactEmail={settings.publicContactEmail}
-            businessAddress={settings.businessAddress}
-            instructorName={settings.instructorName}
-          />
         </div>
+
+        {/* Full-bleed contact band */}
+        <ContactSection
+          businessName={settings.businessName}
+          publicContactPhone={settings.publicContactPhone}
+          publicWhatsAppNumber={settings.publicWhatsAppNumber}
+          publicContactEmail={settings.publicContactEmail}
+          businessAddress={settings.businessAddress}
+          instructorName={settings.instructorName}
+        />
       </main>
 
       <Footer

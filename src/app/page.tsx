@@ -134,7 +134,7 @@ export default async function HomePage() {
         />
         <ProgramsSection programs={serializedPrograms} />
         <WellbeingSection />
-        <TimetableSection schedules={serializedSchedules} />
+        <TimetableSection schedules={serializedSchedules} timeZone={settings.timezone} />
         <MembershipsSection plans={serializedPlans} />
         <GallerySection />
         <ContactSection

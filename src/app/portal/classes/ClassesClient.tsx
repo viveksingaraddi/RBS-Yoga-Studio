@@ -96,7 +96,7 @@ export default function ClassesClient({
     instructor: 'Master Sangu',
     deliveryType: 'PHYSICAL',
     capacity: '20',
-    location: 'Main Shala / RBS Studio',
+    location: 'Main Shala · RBS Yoga Studio',
     meetingUrl: '',
     startDate: new Date().toISOString().split('T')[0],
     endDate: new Date(Date.now() + 28 * 24 * 60 * 60 * 1000).toISOString().split('T')[0],

@@ -21,7 +21,7 @@ export async function POST(req: Request) {
       );
     }
 
-    const isValid = verifyRazorpaySignature(orderId, paymentId, signature || 'test_verified');
+    const isValid = verifyRazorpaySignature(orderId, paymentId, signature);
     if (!isValid) {
       return NextResponse.json({ success: false, message: 'Invalid payment signature' }, { status: 400 });
     }
@@ -50,7 +50,7 @@ export async function POST(req: Request) {
         where: { orderId },
         data: {
           paymentId,
-          signature: signature || 'test_verified',
+          signature,
           status: 'CAPTURED',
         },
       });

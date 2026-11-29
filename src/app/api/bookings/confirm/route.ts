@@ -22,7 +22,7 @@ export async function POST(req: Request) {
     }
 
     // 1. Verify Razorpay signature server-side
-    const isValidSignature = verifyRazorpaySignature(orderId, paymentId, signature || 'test_verified');
+    const isValidSignature = verifyRazorpaySignature(orderId, paymentId, signature);
     if (!isValidSignature) {
       return NextResponse.json(
         { success: false, message: 'Payment signature verification failed' },
@@ -57,7 +57,7 @@ export async function POST(req: Request) {
         where: { orderId },
         data: {
           paymentId,
-          signature: signature || 'test_verified',
+          signature,
           status: 'CAPTURED',
         },
       });
@@ -124,7 +124,7 @@ export async function POST(req: Request) {
             <p><strong>Class:</strong> ${schedule.class.title}</p>
             <p><strong>Schedule:</strong> ${formattedDate} (IST)</p>
             <p><strong>Format:</strong> ${schedule.deliveryType}</p>
-            <p><strong>Location:</strong> ${schedule.location || 'RBS Studio Shala'}</p>
+            <p><strong>Location:</strong> ${schedule.location || 'RBS Yoga Studio Shala'}</p>
             <hr style="border: 0; border-top: 1px solid #E9EDE5; margin: 16px 0;" />
             <p style="font-size: 13px; color: #68776B;">Please arrive 10 minutes early with comfortable attire and an open mind. We look forward to practicing with you.</p>
           </div>

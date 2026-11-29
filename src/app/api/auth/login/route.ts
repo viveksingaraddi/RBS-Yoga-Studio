@@ -49,20 +49,21 @@ export async function POST(req: Request) {
     // All other users must have an appropriate active membership or confirmed subscription booking.
     if (user.role !== 'ADMIN' && user.role !== 'INSTRUCTOR' && !isConfiguredUser) {
       const now = new Date();
-      const activeMembership = await prisma.membership.findFirst({
-        where: {
-          userId: user.id,
-          status: 'ACTIVE',
-          OR: [{ endDate: null }, { endDate: { gte: now } }],
-        },
-      });
-
-      const activeBooking = await prisma.booking.findFirst({
-        where: {
-          userId: user.id,
-          status: 'CONFIRMED',
-        },
-      });
+      const [activeMembership, activeBooking] = await Promise.all([
+        prisma.membership.findFirst({
+          where: {
+            userId: user.id,
+            status: 'ACTIVE',
+            OR: [{ endDate: null }, { endDate: { gte: now } }],
+          },
+        }),
+        prisma.booking.findFirst({
+          where: {
+            userId: user.id,
+            status: 'CONFIRMED',
+          },
+        }),
+      ]);
 
       if (!activeMembership && !activeBooking) {
         return NextResponse.json(

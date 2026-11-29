@@ -1,4 +1,21 @@
 node_modules/
 .next/
-.env*
+out/
+build/
+coverage/
+
+# Environment — but keep the documented template tracked
+.env
+.env.*
+!.env.example
+
+# Logs & tooling
+*.log
+npm-debug.log*
+.turbo/
+.vercel/
+.DS_Store
+
+# TypeScript incremental artifacts
 *.tsbuildinfo
+.next-build/

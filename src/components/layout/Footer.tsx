@@ -20,7 +20,7 @@ export default function Footer({
   brandTagline = 'The Art of Strength, Balance & Wellness',
   contactEmail = 'contact@rbsyogastudio.com',
   contactPhone = '+91 89513 46405',
-  address = 'RBS Studio Pavilion, Bangalore / Global Online Shala (Physical address to be finalized)',
+  address = 'Bengaluru, Karnataka, India · Online Shala worldwide',
   timezone = 'Asia/Kolkata',
   instagramUrl = 'https://instagram.com/rbsyogastudio',
   facebookUrl = 'https://facebook.com/rbsyogastudio',
@@ -39,7 +39,7 @@ export default function Footer({
               <span className="font-serif text-3xl font-semibold tracking-wider text-ivory">
                 {businessName}
               </span>
-              <p className="text-xs uppercase tracking-[0.25em] text-earth mt-1 font-medium">
+              <p className="text-xs uppercase tracking-[0.25em] text-earth-light mt-1 font-medium">
                 {brandTagline}
               </p>
             </Link>
@@ -98,7 +98,7 @@ export default function Footer({
 
           {/* Column 2: Programs */}
           <div className="space-y-4">
-            <h4 className="text-xs uppercase tracking-[0.2em] text-earth font-semibold">
+            <h4 className="text-xs uppercase tracking-[0.2em] text-earth-light font-semibold">
               Yoga Programs
             </h4>
             <ul className="space-y-2.5 text-sm text-ivory/75">
@@ -137,7 +137,7 @@ export default function Footer({
 
           {/* Column 3: Platform */}
           <div className="space-y-4">
-            <h4 className="text-xs uppercase tracking-[0.2em] text-earth font-semibold">
+            <h4 className="text-xs uppercase tracking-[0.2em] text-earth-light font-semibold">
               Explore & Join
             </h4>
             <ul className="space-y-2.5 text-sm text-ivory/75">
@@ -181,7 +181,7 @@ export default function Footer({
 
           {/* Column 4: Dynamic Verified Contact */}
           <div className="space-y-4">
-            <h4 className="text-xs uppercase tracking-[0.2em] text-earth font-semibold">
+            <h4 className="text-xs uppercase tracking-[0.2em] text-earth-light font-semibold">
               Studio Information
             </h4>
             <div className="space-y-3 text-sm text-ivory/75">
@@ -198,7 +198,7 @@ export default function Footer({
                 <span className="text-xs">{contactPhone}</span>
               </div>
               <div className="pt-2">
-                <span className="inline-block px-2.5 py-1 text-[11px] uppercase tracking-wider bg-earth/20 text-earth font-semibold">
+                <span className="inline-block px-2.5 py-1 text-xs uppercase tracking-wider bg-earth/20 text-ivory font-semibold">
                   Timezone: {timezone}
                 </span>
               </div>
@@ -207,7 +207,7 @@ export default function Footer({
         </div>
 
         {/* Bottom Bar */}
-        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-ivory/50 space-y-4 sm:space-y-0">
+        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-ivory/80 space-y-4 sm:space-y-0">
           <p>
             © {new Date().getFullYear()} {businessName}. All rights reserved.
           </p>
@@ -216,7 +216,7 @@ export default function Footer({
               Guided by {instructorName} (M.Sc. Yoga)
             </span>
             <span className="text-earth">·</span>
-            <Link href="/admin" className="hover:text-earth transition-colors">
+            <Link href="/admin" className="hover:text-ivory transition-colors">
               Studio Admin
             </Link>
           </div>

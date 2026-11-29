@@ -1,9 +1,22 @@
 import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
+import { cache } from 'react';
 import { cookies } from 'next/headers';
 import { Role } from '@prisma/client';
+import { requireSecret } from '@/env';
 
-const JWT_SECRET = process.env.JWT_SECRET || 'rbs_yoga_studio_super_secret_jwt_key_2026_dev_prod_secure_min32chars';
+/**
+ * Resolved lazily so the module can be imported at build time without the
+ * secret being present; the throw happens on first use instead.
+ */
+let cachedJwtSecret: string | null = null;
+function jwtSecret(): string {
+  if (!cachedJwtSecret) {
+    cachedJwtSecret = requireSecret('JWT_SECRET', 'signing and verifying session tokens');
+  }
+  return cachedJwtSecret;
+}
+
 const TOKEN_NAME = 'rbs_yoga_session';
 
 export interface TokenPayload {
@@ -23,12 +36,12 @@ export async function comparePassword(password: string, hash: string): Promise<b
 }
 
 export function signToken(payload: TokenPayload, expiresIn: string = '7d'): string {
-  return jwt.sign(payload, JWT_SECRET, { expiresIn } as jwt.SignOptions);
+  return jwt.sign(payload, jwtSecret(), { expiresIn } as jwt.SignOptions);
 }
 
 export function verifyToken(token: string): TokenPayload | null {
   try {
-    return jwt.verify(token, JWT_SECRET) as TokenPayload;
+    return jwt.verify(token, jwtSecret()) as TokenPayload;
   } catch {
     return null;
   }
@@ -50,9 +63,9 @@ export async function removeAuthCookie() {
   cookieStore.delete(TOKEN_NAME);
 }
 
-export async function getCurrentUser(): Promise<TokenPayload | null> {
+export const getCurrentUser = cache(async (): Promise<TokenPayload | null> => {
   const cookieStore = await cookies();
   const token = cookieStore.get(TOKEN_NAME)?.value;
   if (!token) return null;
   return verifyToken(token);
-}
+});

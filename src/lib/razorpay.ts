@@ -1,13 +1,39 @@
 import crypto from 'crypto';
 import Razorpay from 'razorpay';
+import { requireSecret } from '@/env';
+import { isMockPayments, isMockSignature } from '@/lib/payment-mode';
 
-const key_id = process.env.RAZORPAY_KEY_ID || 'rzp_test_rbsyogastudio';
-const key_secret = process.env.RAZORPAY_KEY_SECRET || 'rzp_secret_dummy_test_key_for_signature';
+let cachedKeyId: string | null = null;
+let cachedKeySecret: string | null = null;
+let client: Razorpay | null = null;
 
-export const razorpayClient = new Razorpay({
-  key_id,
-  key_secret,
-});
+function keyId(): string {
+  if (cachedKeyId === null) cachedKeyId = requireSecret('RAZORPAY_KEY_ID', 'creating Razorpay orders');
+  return cachedKeyId;
+}
+
+function keySecret(): string {
+  if (cachedKeySecret === null) {
+    cachedKeySecret = requireSecret('RAZORPAY_KEY_SECRET', 'verifying Razorpay payment signatures');
+  }
+  return cachedKeySecret;
+}
+
+function razorpayClient(): Razorpay {
+  if (!client) {
+    client = new Razorpay({ key_id: keyId(), key_secret: keySecret() });
+  }
+  return client;
+}
+
+/** Read once per call so a runtime env change is picked up in tests. */
+function webhookSecret(): string {
+  return requireSecret('RAZORPAY_WEBHOOK_SECRET', 'verifying Razorpay webhook payloads');
+}
+
+export function isLiveKey(): boolean {
+  return keyId().startsWith('rzp_live_');
+}
 
 export interface CreateOrderParams {
   amountInINR: number; // e.g. 500 for ₹500
@@ -18,9 +44,21 @@ export interface CreateOrderParams {
 export async function createRazorpayOrder({ amountInINR, receipt, notes }: CreateOrderParams) {
   // Amount in paise (1 INR = 100 paise)
   const amountInPaise = Math.round(amountInINR * 100);
+  const mock = isMockPayments();
+
+  if (mock) {
+    return {
+      orderId: `order_mock_${receipt}_${Date.now()}`,
+      amount: amountInPaise,
+      currency: 'INR',
+      keyId: keyId(),
+      isTestMode: true,
+      mock: true,
+    };
+  }
 
   try {
-    const order = await razorpayClient.orders.create({
+    const order = await razorpayClient().orders.create({
       amount: amountInPaise,
       currency: 'INR',
       receipt,
@@ -30,19 +68,25 @@ export async function createRazorpayOrder({ amountInINR, receipt, notes }: Creat
       orderId: order.id,
       amount: order.amount,
       currency: order.currency,
-      keyId: key_id,
-      isTestMode: key_id.startsWith('rzp_test_'),
+      keyId: keyId(),
+      isTestMode: !isLiveKey(),
+      mock: false,
     };
   } catch (error: any) {
-    // If running in development with mock/test credentials that fail against external API
+    // Production must never silently fabricate an order — that would let the
+    // client "confirm" a payment that never happened.
+    if (!isMockPayments()) {
+      console.error('[Razorpay] order creation failed:', error?.message || error);
+      throw new Error('Unable to start the payment. Please try again in a moment.');
+    }
     console.warn('[Razorpay API Warning]:', error?.message || error);
-    const mockOrderId = `order_${receipt}_${Date.now()}`;
     return {
-      orderId: mockOrderId,
+      orderId: `order_${receipt}_${Date.now()}`,
       amount: amountInPaise,
       currency: 'INR',
-      keyId: key_id,
+      keyId: keyId(),
       isTestMode: true,
+      mock: true,
     };
   }
 }
@@ -54,29 +98,16 @@ export function verifyRazorpaySignature(
 ): boolean {
   if (!signature || !paymentId || !orderId) return false;
 
-  // Accept test simulation signatures
-  if (
-    signature === 'test_verified' ||
-    signature.startsWith('mock_sig_') ||
-    orderId.startsWith('order_mbr_') ||
-    orderId.startsWith('order_bk_') ||
-    orderId.startsWith('order_mock_') ||
-    key_id.startsWith('rzp_test_') && (signature === 'test_verified' || signature.startsWith('mock_'))
-  ) {
-    return true;
+  // Simulated payments are only permitted outside production.
+  if (isMockSignature(signature)) {
+    return isMockPayments();
   }
 
-  // In test mode with dummy orders, check if signature matches test pattern or compute HMAC
-  if (key_secret === 'rzp_secret_dummy_test_key_for_signature') {
-    const expected = crypto
-      .createHmac('sha256', key_secret)
-      .update(`${orderId}|${paymentId}`)
-      .digest('hex');
-    return signature === expected || signature.startsWith('mock_sig_') || signature === 'test_verified';
-  }
+  const secret = keySecret();
+  if (!secret) return false;
 
   const generatedSignature = crypto
-    .createHmac('sha256', key_secret)
+    .createHmac('sha256', secret)
     .update(`${orderId}|${paymentId}`)
     .digest('hex');
 
@@ -89,11 +120,13 @@ export function verifyRazorpaySignature(
 }
 
 export function verifyWebhookSignature(body: string, webhookSignature: string): boolean {
-  const webhookSecret = process.env.RAZORPAY_WEBHOOK_SECRET || 'rzp_webhook_secret_dummy_123';
   if (!webhookSignature) return false;
 
+  const secret = webhookSecret();
+  if (!secret) return false;
+
   const expectedSignature = crypto
-    .createHmac('sha256', webhookSecret)
+    .createHmac('sha256', secret)
     .update(body)
     .digest('hex');
 

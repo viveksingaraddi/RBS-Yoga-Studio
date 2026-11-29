@@ -24,21 +24,22 @@ export default async function SingleRecordingPage({
     notFound();
   }
 
-  // Strictly check server-side access
-  const hasAccess = await canUserAccessRecording(session.userId, recording.id);
+  // Strictly check server-side access; resume log fetch is independent of it
+  const [hasAccess, log] = await Promise.all([
+    canUserAccessRecording(session.userId, recording.id),
+    // Get previous playback log
+    prisma.playbackLog.findUnique({
+      where: {
+        userId_recordingId: {
+          userId: session.userId,
+          recordingId: recording.id,
+        },
+      },
+    }),
+  ]);
   if (!hasAccess) {
     redirect('/portal/recordings');
   }
-
-  // Get previous playback log
-  const log = await prisma.playbackLog.findUnique({
-    where: {
-      userId_recordingId: {
-        userId: session.userId,
-        recordingId: recording.id,
-      },
-    },
-  });
 
   return (
     <div className="space-y-8">

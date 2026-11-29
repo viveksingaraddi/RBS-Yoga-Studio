@@ -20,14 +20,16 @@ export async function checkUserMembershipAccess(userId: string) {
 }
 
 export async function canUserAccessRecording(userId: string, recordingId: string): Promise<boolean> {
-  const user = await prisma.user.findUnique({
-    where: { id: userId },
-    select: { role: true },
-  });
+  const [user, membership] = await Promise.all([
+    prisma.user.findUnique({
+      where: { id: userId },
+      select: { role: true },
+    }),
+    checkUserMembershipAccess(userId),
+  ]);
 
   if (user?.role === 'ADMIN' || user?.role === 'INSTRUCTOR') return true;
 
-  const membership = await checkUserMembershipAccess(userId);
   if (!membership || !membership.plan.includesRecordings) {
     return false;
   }
@@ -40,14 +42,15 @@ export async function canUserAccessLiveSession(userId: string, sessionId: string
   meetingUrl?: string;
   reason?: string;
 }> {
-  const user = await prisma.user.findUnique({
-    where: { id: userId },
-    select: { role: true },
-  });
-
-  const session = await prisma.liveSession.findUnique({
-    where: { id: sessionId },
-  });
+  const [user, session] = await Promise.all([
+    prisma.user.findUnique({
+      where: { id: userId },
+      select: { role: true },
+    }),
+    prisma.liveSession.findUnique({
+      where: { id: sessionId },
+    }),
+  ]);
 
   if (!session) {
     return { allowed: false, reason: 'Session not found' };

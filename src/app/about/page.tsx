@@ -6,7 +6,7 @@ import FloatingWhatsApp from '@/components/layout/FloatingWhatsApp';
 import InstructorSection from '@/components/home/InstructorSection';
 import PhilosophySection from '@/components/home/PhilosophySection';
 import Link from 'next/link';
-import { ArrowRight, Award, Globe, HeartHandshake, ShieldCheck, Sparkles } from 'lucide-react';
+import { ArrowRight, Award, Globe, HeartHandshake } from 'lucide-react';
 
 export const revalidate = 60;
 
@@ -36,15 +36,15 @@ export default async function AboutPage() {
         whatsAppNumber={settings.publicWhatsAppNumber}
       />
 
-      <main className="flex-grow pt-32 pb-24 px-6 sm:px-8">
-        <div className="max-w-7xl mx-auto space-y-24">
-          {/* Header Banner */}
+      <main className="flex-grow pt-32 pb-24">
+        {/* Header Banner */}
+        <div className="max-w-7xl mx-auto px-6 sm:px-8 mb-16 sm:mb-24">
           <div className="text-center max-w-3xl mx-auto space-y-4">
-            <span className="text-xs uppercase tracking-[0.25em] text-earth font-semibold">
+            <span className="text-xs uppercase tracking-[0.25em] text-forest font-semibold">
               Authentic Tradition · Modern Mastery
             </span>
-            <h1 className="font-serif text-4xl sm:text-6xl font-normal text-forest leading-tight">
-              About Master Sangu &amp; The Shala
+            <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-normal text-forest leading-tight">
+              About Master Sangu & The Shala
             </h1>
             <div className="w-16 h-[2px] bg-earth mx-auto my-3" />
             <p className="text-sm sm:text-base text-charcoal/80 leading-relaxed font-normal">
@@ -52,17 +52,19 @@ export default async function AboutPage() {
               gymnastics, but an art of inner stability, anatomical harmony, and lasting spiritual stillness.
             </p>
           </div>
+        </div>
 
-          {/* Instructor Presentation Section */}
-          <InstructorSection
-            instructorName={settings.instructorName}
-            instructorBiography={settings.instructorBiography}
-          />
+        {/* Instructor Presentation Section (full-bleed band) */}
+        <InstructorSection
+          instructorName={settings.instructorName}
+          instructorBiography={settings.instructorBiography}
+        />
 
-          {/* Three Pillars of Teaching */}
+        {/* Three Pillars of Teaching */}
+        <div className="max-w-7xl mx-auto px-6 sm:px-8 my-16 sm:my-24">
           <div className="bg-sage-light/40 border border-sage-dark/40 p-8 sm:p-12 shadow-card space-y-10">
             <div className="text-center max-w-2xl mx-auto space-y-2">
-              <span className="text-xs uppercase tracking-widest text-earth font-semibold">
+              <span className="text-xs uppercase tracking-widest text-forest font-semibold">
                 Core Foundations
               </span>
               <h2 className="font-serif text-3xl sm:text-4xl text-forest">
@@ -75,7 +77,7 @@ export default async function AboutPage() {
                 <div className="w-10 h-10 rounded-full bg-forest/10 flex items-center justify-center text-forest">
                   <Award className="w-5 h-5 text-forest" />
                 </div>
-                <h3 className="font-serif text-xl text-forest">Academic Rigor &amp; Anatomy</h3>
+                <h3 className="font-serif text-xl text-forest">Academic Rigor & Anatomy</h3>
                 <p className="text-xs text-charcoal/75 leading-relaxed">
                   Holding an M.Sc. in Yoga, Master Sangu incorporates precise anatomical knowledge,
                   safe posture alignments, and therapeutic progressions for every body type.
@@ -105,13 +107,15 @@ export default async function AboutPage() {
               </div>
             </div>
           </div>
+        </div>
 
-          {/* Philosophy Section */}
-          <PhilosophySection />
+        {/* Philosophy Section (full-bleed band) */}
+        <PhilosophySection />
 
-          {/* CTA Banner */}
+        {/* CTA Banner */}
+        <div className="max-w-7xl mx-auto px-6 sm:px-8 mt-16 sm:mt-24">
           <div className="bg-forest text-ivory p-8 sm:p-12 text-center space-y-6 shadow-elevated">
-            <span className="text-xs uppercase tracking-[0.25em] text-earth font-semibold">
+            <span className="text-xs uppercase tracking-[0.25em] text-earth-light font-semibold">
               Begin Your Practice Today
             </span>
             <h2 className="font-serif text-3xl sm:text-4xl text-ivory max-w-xl mx-auto">

@@ -52,7 +52,7 @@ export default function SettingsClient({
       publicContactPhone: '+91 89513 46405',
       publicContactEmail: 'yogawithsangu@gmail.com',
       adminNotificationEmail: 'yogawithsangu@gmail.com',
-      businessAddress: 'RBS Studio Pavilion, Bangalore / Global Online Shala',
+      businessAddress: 'Bengaluru, Karnataka, India',
       timezone: 'Asia/Kolkata',
       currency: 'INR',
       instagramUrl: 'https://instagram.com/rbsyogastudio',

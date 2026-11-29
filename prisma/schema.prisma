@@ -85,6 +85,7 @@ model User {
 
   @@index([email])
   @@index([role])
+  @@index([createdAt])
 }
 
 model Program {
@@ -107,6 +108,7 @@ model Program {
 
   @@index([slug])
   @@index([isPublished])
+  @@index([sortOrder])
 }
 
 model Class {
@@ -148,6 +150,9 @@ model ClassSchedule {
 
   @@index([classId])
   @@index([startTime])
+  // Every public timetable query filters `isCancelled = false` AND ranges on
+  // startTime — this composite lets Postgres satisfy both from the index.
+  @@index([isCancelled, startTime])
 }
 
 model BookingHold {
@@ -184,6 +189,8 @@ model Booking {
   @@index([userId])
   @@index([scheduleId])
   @@index([status])
+  // "bookings today" counts and `orderBy createdAt desc` list pages.
+  @@index([createdAt])
 }
 
 model Payment {
@@ -210,7 +217,11 @@ model Payment {
   @@index([orderId])
   @@index([bookingId])
   @@index([membershipId])
-  @@index([status])
+  // Dashboards run 8 aggregates per hit as `status = X AND createdAt >= …`.
+  // This composite also serves status-only lookups, so it replaces a bare
+  // `[status]` index.
+  @@index([status, createdAt])
+  @@index([createdAt])
 }
 
 model PaymentWebhookEvent {
@@ -245,6 +256,7 @@ model MembershipPlan {
 
   @@index([slug])
   @@index([isActive])
+  @@index([sortOrder])
 }
 
 model Membership {
@@ -269,6 +281,7 @@ model Membership {
   @@index([planId])
   @@index([status])
   @@index([endDate])
+  @@index([createdAt])
 }
 
 model MembershipHistory {
@@ -317,6 +330,8 @@ model LiveSession {
 
   @@index([startTime])
   @@index([status])
+  // Written on every session publish and read when a schedule is opened.
+  @@index([classScheduleId])
 }
 
 model Recording {
@@ -343,6 +358,7 @@ model Recording {
   @@index([category])
   @@index([isPublished])
   @@index([slug])
+  @@index([planId])
 }
 
 model VideoUpload {
@@ -433,6 +449,8 @@ model Notification {
 
   @@index([status])
   @@index([eventType])
+  // Notification lists are `orderBy createdAt desc LIMIT 40`.
+  @@index([createdAt])
 }
 
 model EmailDeliveryLog {
@@ -464,6 +482,7 @@ model AuditLog {
   @@index([action])
   @@index([targetType])
   @@index([userId])
+  @@index([createdAt])
 }
 
 model BusinessSettings {

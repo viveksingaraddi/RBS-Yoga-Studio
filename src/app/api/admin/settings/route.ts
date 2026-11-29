@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server';
 import { getCurrentUser } from '@/lib/auth';
 import { prisma } from '@/lib/prisma';
 import { logAuditEvent } from '@/lib/audit';
+import { invalidateSettingsCache } from '@/lib/settings';
 
 export async function GET() {
   const settings = await prisma.businessSettings.findUnique({
@@ -39,6 +40,8 @@ export async function PUT(req: Request) {
         ...normalizedData,
       },
     });
+
+    invalidateSettingsCache();
 
     await logAuditEvent({
       userId: user.userId,

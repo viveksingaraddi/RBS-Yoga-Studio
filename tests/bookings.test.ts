@@ -27,7 +27,8 @@ describe('Database Models & Relations Integrity', () => {
     });
 
     expect(plans.length).toBeGreaterThanOrEqual(3);
-    const monthly = plans.find((p) => p.slug === 'monthly-shala-pass');
+    // Seeded plan slug is `1-month-membership` (1 Month Membership, 30 days).
+    const monthly = plans.find((p) => p.slug === '1-month-membership');
     expect(monthly).toBeDefined();
     expect(monthly?.includesRecordings).toBe(true);
     expect(monthly?.includesLiveClasses).toBe(true);

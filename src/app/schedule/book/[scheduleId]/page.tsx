@@ -7,6 +7,7 @@ import Script from 'next/script';
 import { Clock, Calendar as CalendarIcon, MapPin, Video, CheckCircle2, ShieldCheck, AlertCircle, ArrowRight, Lock } from 'lucide-react';
 import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
+import { isMockPayments } from '@/lib/payment-mode';
 
 declare global {
   interface Window {
@@ -206,7 +207,7 @@ export default function BookSchedulePage() {
               setBookingLoading(true);
               await confirmBookingOnServer(
                 response.razorpay_payment_id || `pay_rzp_${Date.now()}`,
-                response.razorpay_signature || 'test_verified'
+                response.razorpay_signature || (isMockPayments() ? 'test_verified' : '')
               );
             } catch (err: any) {
               setErrorMsg(err.message || 'Payment confirmation failed');
@@ -228,11 +229,13 @@ export default function BookSchedulePage() {
         });
 
         rzp.open();
-      } else {
-        // Fallback simulation
+      } else if (isMockPayments()) {
+        // Fallback simulation in mock mode when the Razorpay SDK is unreachable
         const mockPaymentId = `pay_mock_${Date.now()}`;
         const mockSignature = 'test_verified';
         await confirmBookingOnServer(mockPaymentId, mockSignature);
+      } else {
+        throw new Error('The payment gateway could not be loaded. Please refresh the page and try again.');
       }
     } catch (err: any) {
       setErrorMsg(err.message || 'An error occurred during payment processing');
@@ -390,7 +393,7 @@ export default function BookSchedulePage() {
                     ) : (
                       <MapPin className="w-3.5 h-3.5 text-earth shrink-0" />
                     )}
-                    <span>{scheduleData?.location || 'RBS Studio Shala'}</span>
+                    <span>{scheduleData?.location || 'RBS Yoga Studio Shala'}</span>
                   </div>
                 </div>
 
@@ -491,7 +494,7 @@ export default function BookSchedulePage() {
                         </span>
                       ) : (
                         <span>
-                          New to RBS Studio?{' '}
+                          New to RBS Yoga Studio?{' '}
                           <button
                             type="button"
                             onClick={() => setIsRegisterMode(true)}

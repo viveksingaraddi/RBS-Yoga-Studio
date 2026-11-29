@@ -21,10 +21,23 @@ export default async function RecordingsPage({
   if (session.role === 'INSTRUCTOR' || session.role === 'ADMIN') {
     const [allRecordings, plans] = await Promise.all([
       prisma.recording.findMany({
-        include: {
+        select: {
+          id: true,
+          title: true,
+          slug: true,
+          description: true,
+          category: true,
+          instructor: true,
+          durationSeconds: true,
+          thumbnailUrl: true,
+          streamVideoId: true,
+          isPublished: true,
+          planId: true,
+          createdAt: true,
           _count: { select: { playbackLogs: true } },
         },
         orderBy: { createdAt: 'desc' },
+        take: 200,
       }),
       prisma.membershipPlan.findMany({
         where: { isActive: true },
@@ -51,40 +64,51 @@ export default async function RecordingsPage({
     return <InstructorRecordingsClient initialRecordings={formatted} plans={plans} />;
   }
 
-  // Check if user has active membership
+  // Check if user has active membership (independent of the recordings query)
   const now = new Date();
-  const membership = await prisma.membership.findFirst({
-    where: {
-      userId: session.userId,
-      status: 'ACTIVE',
-      OR: [{ endDate: null }, { endDate: { gte: now } }],
-    },
-    include: { plan: true },
-  });
+  const [membership, recordings] = await Promise.all([
+    prisma.membership.findFirst({
+      where: {
+        userId: session.userId,
+        status: 'ACTIVE',
+        OR: [{ endDate: null }, { endDate: { gte: now } }],
+      },
+      include: { plan: true },
+    }),
+    // Fetch recordings with playback status
+    prisma.recording.findMany({
+      where: {
+        isPublished: true,
+        ...(categoryFilter && categoryFilter !== 'ALL' ? { category: categoryFilter } : {}),
+        ...(searchQuery
+          ? {
+              OR: [
+                { title: { contains: searchQuery, mode: 'insensitive' } },
+                { description: { contains: searchQuery, mode: 'insensitive' } },
+              ],
+            }
+          : {}),
+      },
+      select: {
+        id: true,
+        slug: true,
+        title: true,
+        description: true,
+        category: true,
+        durationSeconds: true,
+        thumbnailUrl: true,
+        playbackLogs: {
+          where: { userId: session.userId },
+          select: { isCompleted: true, lastPositionSec: true },
+          take: 1,
+        },
+      },
+      orderBy: { createdAt: 'desc' },
+      take: 100,
+    }),
+  ]);
 
   const hasAccess = Boolean(membership?.plan.includesRecordings);
-
-  // Fetch recordings with playback status
-  const recordings = await prisma.recording.findMany({
-    where: {
-      isPublished: true,
-      ...(categoryFilter && categoryFilter !== 'ALL' ? { category: categoryFilter } : {}),
-      ...(searchQuery
-        ? {
-            OR: [
-              { title: { contains: searchQuery, mode: 'insensitive' } },
-              { description: { contains: searchQuery, mode: 'insensitive' } },
-            ],
-          }
-        : {}),
-    },
-    include: {
-      playbackLogs: {
-        where: { userId: session.userId },
-      },
-    },
-    orderBy: { createdAt: 'desc' },
-  });
 
   const categories = ['ALL', 'Hatha Yoga', 'Pranayama', 'Meditation'];
 

@@ -3,6 +3,7 @@ import { z } from 'zod';
 import { prisma } from '@/lib/prisma';
 import { sendEmailNotification } from '@/lib/email';
 import { createWhatsAppEnquiryLink } from '@/lib/whatsapp';
+import { requireRole } from '@/lib/guards';
 
 const enquirySchema = z.object({
   fullName: z.string().min(2, 'Name must be at least 2 characters'),
@@ -93,11 +94,33 @@ export async function POST(req: Request) {
   }
 }
 
+/**
+ * Admin-only: returns captured enquiries. Previously this endpoint was
+ * completely unauthenticated and exposed names, phone numbers and messages
+ * to anyone who requested it.
+ */
 export async function GET() {
+  const auth = await requireRole('ADMIN');
+  if (!auth.ok) return auth.response;
+
   try {
     const enquiries = await prisma.enquiry.findMany({
       orderBy: { createdAt: 'desc' },
       take: 100,
+      select: {
+        id: true,
+        fullName: true,
+        phone: true,
+        email: true,
+        interestedProgram: true,
+        preferredType: true,
+        message: true,
+        status: true,
+        whatsappClicked: true,
+        internalNotes: true,
+        createdAt: true,
+        updatedAt: true,
+      },
     });
     return NextResponse.json({ success: true, enquiries });
   } catch (error) {
